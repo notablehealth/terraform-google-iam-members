@@ -24,6 +24,7 @@
  * - Service Accounts
  * - Artifact Registry Repositories
  * - PubSub Topics
+ * - KMS Crypto Keys
  *
  * ## Role formats
  *
@@ -55,6 +56,7 @@
  * | service accounts | service-account | service account name
  * | artifact registry repository | artifact-registry | repository name
  * | pubsub topic | ps-topic | topic name
+ * | kms crypto key | kms-crypto-key | keyRing:cryptoKey
  *
  * ## Required Inputs
  *
@@ -302,6 +304,27 @@ resource "google_pubsub_topic_iam_member" "self" {
   member  = each.value.member
 
   topic = split(":", each.value.resource)[1]
+
+  dynamic "condition" {
+    for_each = lookup(each.value, "condition", null) != null ? [each.value.condition] : []
+    content {
+      description = condition.value.description
+      expression  = condition.value.expression
+      title       = condition.value.title
+    }
+  }
+}
+
+resource "google_kms_crypto_key_iam_member" "self" {
+  for_each = {
+    for member in local.members : "${member.member}-${member.role}-${member.resource}" => member
+    if local.target_id == var.project_id && startswith(member.resource, "kms-crypto-key:")
+  }
+
+  role   = each.value.role
+  member = each.value.member
+
+  crypto_key_id = "projects/${local.target_id}/locations/${each.value.location}/keyRings/${split(":", each.value.resource)[1]}/cryptoKeys/${split(":", each.value.resource)[2]}"
 
   dynamic "condition" {
     for_each = lookup(each.value, "condition", null) != null ? [each.value.condition] : []

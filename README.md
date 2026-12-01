@@ -25,6 +25,7 @@ Resource bindings to:
 - Service Accounts
 - Artifact Registry Repositories
 - PubSub Topics
+- KMS Crypto Keys
 
 ## Role formats
 
@@ -56,6 +57,7 @@ An identifier for the resource the binding is made too. Usually a name/single ID
 | service accounts | service-account | service account name
 | artifact registry repository | artifact-registry | repository name
 | pubsub topic | ps-topic | topic name
+| kms crypto key | kms-crypto-key | keyRing:cryptoKey
 
 ## Required Inputs
 
@@ -101,6 +103,7 @@ No modules.
 | [google_bigquery_table_iam_member.self](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_table_iam_member) | resource |
 | [google_billing_account_iam_member.self](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/billing_account_iam_member) | resource |
 | [google_cloud_run_v2_job_iam_member.self](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/cloud_run_v2_job_iam_member) | resource |
+| [google_kms_crypto_key_iam_member.self](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/kms_crypto_key_iam_member) | resource |
 | [google_organization_iam_member.self](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/organization_iam_member) | resource |
 | [google_project_iam_member.self](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/project_iam_member) | resource |
 | [google_pubsub_topic_iam_member.self](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/pubsub_topic_iam_member) | resource |
